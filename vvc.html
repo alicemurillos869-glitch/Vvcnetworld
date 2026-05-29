@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VVCNetWorld - Digital Tools & Software Store</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Poppins', Arial, sans-serif;
+        background: #Lemon Green;
+        color: #fff;
+        min-height: 100vh;
+    }
+.container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+.header {
+        text-align: center;
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #00d4ff, #090979);
+        border-radius: 20px;
+        margin-bottom: 30px;
+    }
+.header h1 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+.header p {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+.badge {
+        display: inline-block;
+        background: #00ff88;
+        color: #0a0e27;
+        padding: 6px 15px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 10px;
+    }
+.search-bar {
+        position: relative;
+        margin-bottom: 25px;
+    }
+.search-bar input {
+        width: 100%;
+        padding: 18px 50px 18px 20px;
+        background: #1a1f3a;
+        border: 2px solid #2d3559;
+        border-radius: 15px;
+        color: #fff;
+        font-size: 16px;
+    }
+.search-bar input:focus {
+        outline: none;
+        border-color: #00d4ff;
+    }
+.search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #00d4ff;
+        font-size: 20px;
+    }
+.filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+.filter-btn {
+        padding: 10px 20px;
+        background: #1a1f3a;
+        border: 2px solid #2d3559;
+        border-radius: 10px;
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+    }
+.filter-btn.active, .filter-btn:hover {
+        background: #00d4ff;
+        border-color: #00d4ff;
+        color: #0a0e27;
+    }
+.products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+.card {
+        background: #1a1f3a;
+        border: 2px solid #2d3559;
+        border-radius: 20px;
+        padding: 25px;
+        transition: all 0.3s ease;
+    }
+.card:hover {
+        border-color: #00d4ff;
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+    }
+.card-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+.card h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #00d4ff;
+    }
+.card p {
+        font-size: 14px;
+        color: #b8c1ec;
+        line-height: 1.6;
+        margin-bottom: 15px;
+        min-height: 65px;
+    }
+.price {
+        font-size: 28px;
+        font-weight: 800;
+        color: #00ff88;
+        margin-bottom: 15px;
+    }
+.price span {
+        font-size: 14px;
+        color: #b8c1ec;
+        font-weight: 400;
+    }
+.tag {
+        display: inline-block;
+        background: #2d3559;
+        color: #00d4ff;
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+.btn {
+        width: 100%;
+        padding: 14px;
+        background: linear-gradient(135deg, #00d4ff, #090979);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+.btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+    }
+.modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+.modal.active { display: flex; }
+.modal-content {
+        background: #1a1f3a;
+        border: 2px solid #00d4ff;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+    }
+.close {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 28px;
+        color: #fff;
+        cursor: pointer;
+    }
+.close:hover { color: #00d4ff; }
+.modal h2 {
+        color: #00d4ff;
+        margin-bottom: 15px;
+    }
+.modal-info {
+        background: #0a0e27;
+        padding: 15px;
+        border-radius: 12px;
+        margin: 15px 0;
+    }
+.modal-info p {
+        margin: 8px 0;
+        font-size: 14px;
+    }
+.whatsapp-btn {
+        background: #white;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        margin-top: 15px;
+    }
+.whatsapp-btn:hover { background: #1da851; }
+.footer {
+        text-align: center;
+        padding: 30px 20px;
+        border-top: 2px solid #2d3559;
+        margin-top: 40px;
+        color: #Deep blue;
+        font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+.products { grid-template-columns: 1fr; }
+.header h1 { font-size: 24px; }
+.filters { justify-content: center; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>💻 VVCNETWORLD CYBERFIRM</h1>
+        <p>Premium Digital Tools & Software Solutions</p>
+        <div class="badge">🇳🇬 Trusted Nigerian Vendor</div>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search tools..." onkeyup="filterProducts()">
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" onclick="filterCategory('all')">All Tools</button>
+        <button class="filter-btn" onclick="filterCategory('security')">Security</button>
+        <button class="filter-btn" onclick="filterCategory('productivity')">Productivity</button>
+        <button class="filter-btn" onclick="filterCategory('web')">Web Tools</button>
+        <button class="filter-btn" onclick="filterCategory('design')">Design</button>
+    </div>
+
+    <div class="products" id="productGrid"></div>
+
+    <div class="footer">
+        <p><strong>VVCNetWorld</strong> | Legitimate Digital Solutions Only</p>
+        <p>Contact: +234 8162897149 | ILORIN, Nigeria</p>
+        <p style="font-size:12px; margin-top:10px; opacity:0.7;">We do not sell or support illegal hacking, fraud, or unauthorized access tools.</p>
+    </div>
+</div>
+
+<!-- Order Modal -->
+<div class="modal" id="orderModal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-info">
+            <p><strong>Price:</strong> <span id="modalPrice"></span></p>
+            <p><strong>Delivery:</strong> Instant via Email/WhatsApp</p>
+            <p><strong>Payment:</strong> Bank Transfer | Opay | Palmpay</p>
+        </div>
+        <p style="font-size:14px; color:#b8c1ec; margin-bottom:15px;">Click below to order via WhatsApp. Send proof of payment after transfer.</p>
+        <a href="#" class="btn whatsapp-btn" id="whatsappLink" target="_blank">Order on WhatsApp</a>
+    </div>
+</div>
+
+<script>
+    // ===== CONFIG - EDIT YOUR PRODUCTS HERE =====
+    const WHATSAPP_NUMBER = "2348162897149"; // Change to your WhatsApp number with country code
+
+    // ===== PRODUCT LIST - REPLACE WITH YOUR LEGAL PRODUCTS =====
+    const products = [
+        {
+            id: 1,
+            name: "Premium VPN License",
+            category: "security",
+            price: 15000,
+            icon: "🔒",
+            desc: "1 Year premium VPN access. Secure browsing, hide IP, access global content. For privacy & business use only.",
+            tag: "BESTSELLER"
+        },
+        {
+            id: 2,
+            name: "Antivirus Pro 2026",
+            category: "security",
+            price: 12000,
+            icon: "🛡️",
+            desc: "Full system protection against malware, ransomware. 1 PC, 1 Year license. Keep your data safe.",
+            tag: "SECURITY"
+        },
+        {
+            id: 3,
+            name: "MS Office 2024 Pro",
+            category: "productivity",
+            price: 25000,
+            icon: "📊",
+            desc: "Genuine Microsoft Office Suite. Word, Excel, PowerPoint. Lifetime license for 1 PC.",
+            tag: "LIFETIME"
+        },
+        {
+            id: 4,
+            name: "Canva Pro Account",
+            category: "design",
+            price: 8000,
+            icon: "🎨",
+            desc: "1 Year Canva Pro access. Premium templates, brand kit, background remover for your business.",
+            tag: "HOT DEAL"
+        },
+        {
+            id: 5,
+            name: "Website Template Pack",
+            category: "web",
+            price: 10000,
+            icon: "🌐",
+            desc: "50+ Premium HTML/CSS website templates. E-commerce, portfolio, business. Commercial license included.",
+            tag: "50+ FILES"
+        },
+        {
+            id: 6,
+            name: "Bulk SMS Credits",
+            category: "web",
+            price: 5000,
+            icon: "📱",
+            desc: "5000 SMS units for marketing. Nigeria networks only. DND compliant bulk messaging service.",
+            tag: "5000 UNITS"
+        },
+        {
+            id: 7,
+            name: "Grammarly Premium",
+            category: "productivity",
+            price: 9000,
+            icon: "✍️",
+            desc: "1 Year Grammarly Premium. AI writing assistant, plagiarism checker, tone suggestions.",
+            tag: "1 YEAR"
+        },
+        {
+            id: 8,
+            name: "Adobe Creative Cloud",
+            category: "design",
+            price: 35000,
+            icon: "🎬",
+            desc: "3 Months access. Photoshop, Premiere Pro, Illustrator. For legitimate content creation.",
+            tag: "3 MONTHS"
+        }
+    ];
+
+    let currentFilter = 'all';
+
+    function formatNaira(amount) {
+        return '₦' + amount.toLocaleString('en-NG');
+    }
+
+    function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+        let filtered = products.filter(p => {
+            const matchCategory = currentFilter === 'all' || p.category === currentFilter;
+            const matchSearch = p.name.toLowerCase().includes(searchTerm) || p.desc.toLowerCase().includes(searchTerm);
+            return matchCategory && matchSearch;
+        });
+
+        grid.innerHTML = filtered.map(p => `
+            <div class="card">
+                <div class="card-icon">${p.icon}</div>
+                <div class="tag">${p.tag}</div>
+                <h3>${p.name}</h3>
+                <p>${p.desc}</p>
+                <div class="price">${formatNaira(p.price)} <span>/ one-time</span></div>
+                <button class="btn" onclick="openOrder(${p.id})">Order Now</button>
+            </div>
+        `).join('');
+    }
+
+    function filterCategory(cat) {
+        currentFilter = cat;
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        renderProducts();
+    }
+
+    function filterProducts() {
+        renderProducts();
+    }
+
+    function openOrder(id) {
+        const product = products.find(p => p.id === id);
+        document.getElementById('modalTitle').textContent = product.name;
+        document.getElementById('modalPrice').textContent = formatNaira(product.price);
+
+        const message = `Hello VVCNetWorld! I want to order:\n\n*Product:* ${product.name}\n*Price:* ${formatNaira(product.price)}\n\nPlease send payment details.`;
+        document.getElementById('whatsappLink').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        document.getElementById('orderModal').classList.add('active');
+    }
+
+    function closeModal() {
+        document.getElementById('orderModal').classList.remove('active');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('orderModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    // Initial render
+    renderProducts();
+</script>
+</body>
+</html>
