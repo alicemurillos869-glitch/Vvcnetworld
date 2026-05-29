@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMC Student Result Portal - Admin & Student Access</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Poppins', Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 15px;
+    }
+.container {
+        max-width: 1100px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        overflow: hidden;
+    }
+.header {
+        background: linear-gradient(135deg, #0d47a1, #1976d2);
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+        position: relative;
+    }
+.header h1 {
+        font-size: 26px;
+        margin-bottom: 5px;
+    }
+.header p {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+.nav-btn {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+.nav-btn:hover { background: rgba(255,255,255,0.3); }
+.content { padding: 30px; }
+.page { display: none; }
+.page.active { display: block; }
+    label {
+        display: block;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+    input, select {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        font-size: 16px;
+        margin-bottom: 15px;
+    }
+    input:focus, select:focus {
+        outline: none;
+        border-color: #1976d2;
+    }
+.btn {
+        width: 100%;
+        padding: 16px;
+        background: #1976d2;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+.btn:hover { background: #0d47a1; }
+.btn-green { background: #2e7d32; }
+.btn-green:hover { background: #1b5e20; }
+.btn-orange { background: #f57c00; }
+.btn-orange:hover { background: #e65100; }
+.btn-red { background: #d32f2f; }
+.btn-red:hover { background: #b71c1c; }
+.btn-grey { background: #546e7a; }
+.btn-grey:hover { background: #37474f; }
+.btn-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+.alert {
+        background: #ffebee;
+        color: #d32f2f;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 15px;
+        display: none;
+        font-size: 14px;
+    }
+.success {
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+        margin-top: 15px;
+        display: none;
+        font-size: 14px;
+    }
+.result-slip {
+        background: #f8f9ff;
+        padding: 25px;
+        border-radius: 15px;
+        border: 2px solid #e3f2fd;
+        margin-bottom: 20px;
+    }
+.result-slip h2 {
+        color: #0d47a1;
+        font-size: 22px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+.info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #e0e0e0;
+        font-size: 15px;
+    }
+.info-row:last-child { border-bottom: none; }
+.score-display {
+        background: white;
+        border: 3px solid #1976d2;
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        margin: 20px 0;
+    }
+.score-big {
+        font-size: 56px;
+        font-weight: 800;
+        color: #1976d2;
+        line-height: 1;
+    }
+.grade-big {
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 10px;
+    }
+.remark {
+        font-size: 18px;
+        color: #555;
+        margin-top: 8px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+    th, td {
+        border: 1px solid #ddd;
+        padding: 12px 8px;
+        text-align: left;
+    }
+    th {
+        background: #1976d2;
+        color: white;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+    }
+    tr:nth-child(even) { background: #f8f9ff; }
+    tr:hover { background: #e3f2fd; }
+.grade-a { color: #2e7d32; font-weight: 700; }
+.grade-b { color: #1976d2; font-weight: 700; }
+.grade-c { color: #f57c00; font-weight: 700; }
+.grade-d { color: #d32f2f; font-weight: 700; }
+.grade-f { color: #b71c1c; font-weight: 700; }
+.stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+        margin: 20px 0;
+    }
+.stat-box {
+        background: linear-gradient(135deg, #f8f9ff, #e3f2fd);
+        padding: 20px 15px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid #e3f2fd;
+    }
+.stat-num {
+        font-size: 32px;
+        font-weight: 800;
+        color: #0d47a1;
+    }
+.stat-label {
+        font-size: 13px;
+        color: #666;
+        margin-top: 5px;
+    }
+.search-box {
+        position: relative;
+        margin: 20px 0;
+    }
+.search-box input {
+        padding-left: 45px;
+        margin-bottom: 0;
+        text-transform: none;
+    }
+.search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+        font-size: 18px;
+    }
+.tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+.tab {
+        padding: 12px 20px;
+        background: none;
+        border: none;
+        font-size: 15px;
+        font-weight: 600;
+        color: #666;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+    }
+.tab.active {
+        color: #1976d2;
+        border-bottom: 3px solid #1976d2;
+    }
+.form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    @media print {
+        body { background: white; padding: 0; }
+  .container { box-shadow: none; margin: 0; max-width: 100%; }
+  .btn,.btn-grey,.btn-green,.btn-orange,.btn-red,.nav-btn,.tabs,.search-box { display: none!important; }
+  .header { background: #0d47a1!important; -webkit-print-color-adjust: exact; }
+     th { background: #1976d2!important; -webkit-print-color-adjust: exact; }
+    }
+    @media (max-width: 768px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+        table { font-size: 12px; }
+        th, td { padding: 8px 4px; }
+  .btn-group,.form-grid { grid-template-columns: 1fr; }
+  .tabs { flex-wrap: wrap; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>BALOGUN MODEL COLLEGE</h1>
+        <p>JSS 3 Result Management Portal - 2025/2026 Session</p>
+        <div class="nav-btn" id="navBtn" onclick="toggleNav()">Admin Login</div>
+    </div>
+
+    <div class="content">
+        <!-- STUDENT LOGIN PAGE -->
+        <div id="studentLoginPage" class="page active">
+            <h2 style="text-align:center; margin-bottom:25px; color:#0d47a1;">Student Result Checker</h2>
+            <label>Student ID</label>
+            <input type="text" id="studentId" placeholder="Example: JSS3/001" autocomplete="off">
+            <label>Password</label>
+            <input type="password" id="studentPass" placeholder="Enter your password">
+            <button class="btn" onclick="studentLogin()">Login & View Result</button>
+            <div class="alert" id="studentError">Wrong Student ID or Password. Contact your teacher.</div>
+            <div style="text-align:center; font-size:13px; color:#999; margin-top:25px; padding-top:20px; border-top:1px solid #eee;">
+                Password = Last 4 digits of your ID + "bmc26"<br>Example: JSS3/016 = 0016bmc26
+            </div>
+        </div>
+
+        <!-- STUDENT RESULT PAGE -->
+        <div id="studentResultPage" class="page">
+            <div class="result-slip">
+                <h2>STUDENT RESULT SLIP</h2>
+                <div class="info-row"><span><strong>Name:</strong></span><span id="rName"></span></div>
+                <div class="info-row"><span><strong>Student ID:</strong></span><span id="rId"></span></div>
+                <div class="info-row"><span><strong>Class:</strong></span><span>JSS 3</span></div>
+                <div class="info-row"><span><strong>Term:</strong></span><span>First Term 2025/2026</span></div>
+                <div class="info-row"><span><strong>Subject:</strong></span><span>Mathematics</span></div>
+            </div>
+            <div class="score-display">
+                <div class="score-big" id="rScore"></div>
+                <div class="grade-big" id="rGrade"></div>
+                <div class="remark" id="rRemark"></div>
+            </div>
+            <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+            <button class="btn btn-grey" onclick="studentLogout()">Logout</button>
+        </div>
+
+        <!-- ADMIN LOGIN PAGE -->
+        <div id="adminLoginPage" class="page">
+            <h2 style="text-align:center; margin-bottom:25px; color:#0d47a1;">Admin Portal Access</h2>
+            <label>Admin Username</label>
+            <input type="text" id="adminUser" placeholder="Enter username">
+            <label>Admin Password</label>
+            <input type="password" id="adminPass" placeholder="Enter password">
+            <button class="btn btn-green" onclick="adminLogin()">Login as Admin</button>
+            <div class="alert" id="adminError">Wrong Admin Username or Password.</div>
+            <button class="btn btn-grey" onclick="showPage('studentLogin')">Back to Student Login</button>
+        </div>
+
+        <!-- ADMIN DASHBOARD PAGE -->
+        <div id="adminDashboardPage" class="page">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('view')">View Results</button>
+                <button class="tab" onclick="switchTab('add')">Add Student</button>
+            </div>
+
+            <!-- VIEW RESULTS TAB -->
+            <div id="viewTab">
+                <div class="stats" id="statsBox"></div>
+
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by name or Student ID..." onkeyup="filterTable()">
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-green" onclick="window.print()">Print All Results</button>
+                    <button class="btn btn-orange" onclick="downloadExcel()">Download Excel</button>
+                </div>
+
+                <div style="overflow-x:auto;">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>S/N</th>
+                                <th>Student ID</th>
+                                <th>Name</th>
+                                <th>Score/20</th>
+                                <th>Grade</th>
+                                <th>Remark</th>
+                                <th>Password</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ADD STUDENT TAB -->
+            <div id="addTab" style="display:none;">
+                <h3 style="margin-bottom:20px; color:#0d47a1;">Add New Student Result</h3>
+                <div class="form-grid">
+                    <div>
+                        <label>Student ID</label>
+                        <input type="text" id="newId" placeholder="JSS3/034">
+                    </div>
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" id="newName" placeholder="Enter student name" style="text-transform:capitalize;">
+                    </div>
+                </div>
+                <label>Score (out of 20)</label>
+                <input type="number" id="newScore" placeholder="Enter score" min="0" max="20">
+                <button class="btn btn-green" onclick="addStudent()">Add Student</button>
+                <div class="success" id="addSuccess">Student added successfully!</div>
+                <div class="alert" id="addError">Please fill all fields correctly.</div>
+            </div>
+
+            <button class="btn btn-red" onclick="adminLogout()" style="margin-top:20px;">Logout Admin</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== ADMIN CONFIG - CHANGE THESE =====
+    const ADMIN_USERNAME = "bmcadmin";
+    const ADMIN_PASSWORD = "bmc2026";
+
+    // ===== STUDENT DATABASE - ALL 33 STUDENTS =====
+    let allResults = {
+        "JSS3/001": { name: "Abdullahi O Mustapha", pass: "0001bmc26", score: 16 },
+        "JSS3/002": { name: "Abdulmalik Suleiman", pass: "0002bmc26", score: 16 },
+        "JSS3/003": { name: "Abdulrahman Ridwan", pass: "0003bmc26", score: 16 },
+        "JSS3/004": { name: "AbdulSalam Khaeerat", pass: "0004bmc26", score: 16 },
+        "JSS3/005": { name: "Abdulyekin Abdulsalam", pass: "0005bmc26", score: 16 },
+        "JSS3/006": { name: "Adams Opeyemi", pass: "0006bmc26", score: 17 },
+        "JSS3/007": { name: "Abubakar Folorunsho", pass: "0007bmc26", score: 17 },
+        "JSS3/008": { name: "Adeniyi Goodshepherd", pass: "0008bmc26", score: 17 },
+        "JSS3/009": { name: "Ajewole Deborah", pass: "0009bmc26", score: 17 },
+        "JSS3/010": { name: "Ajewole Moyosore", pass: "0010bmc26", score: 17 },
+        "JSS3/011": { name: "Akinola Samuel", pass: "0011bmc26", score: 10 },
+        "JSS3/012": { name: "Balogun Bright", pass: "0012bmc26", score: 10 },
+        "JSS3/013": { name: "Chuckwuemeka Favour", pass: "0013bmc26", score: 10 },
+        "JSS3/014": { name: "Daramola Greatness", pass: "0014bmc26", score: 10 },
+        "JSS3/015": { name: "Emeh Veronica C.", pass: "0015bmc26", score: 10 },
+        "JSS3/016": { name: "Hussain Faridah", pass: "0016bmc26", score: 18 },
+        "JSS3/017": { name: "Gazali Muheez", pass: "0017bmc26", score: 18 },
+        "JSS3/018": { name: "Ibrahim Moridiyah", pass: "0018bmc26", score: 18 },
+        "JSS3/019": { name: "Ibrahim Yusuf", pass: "0019bmc26", score: 18 },
+        "JSS3/020": { name: "Igwe Chioma Joy", pass: "0020bmc26", score: 18 },
+        "JSS3/021": { name: "Imam Soliu Hawau", pass: "0021bmc26", score: 18 },
+        "JSS3/022": { name: "Kaan Friday", pass: "0022bmc26", score: 18 },
+        "JSS3/023": { name: "Nnabugo Uche", pass: "0023bmc26", score: 9 },
+        "JSS3/024": { name: "Ogbonna Ruth Ada", pass: "0024bmc26", score: 9 },
+        "JSS3/025": { name: "Oladipupo Shukurat", pass: "0025bmc26", score: 9 },
+        "JSS3/026": { name: "Oloruntoba Adedoyin", pass: "0026bmc26", score: 9 },
+        "JSS3/027": { name: "Onyele Praise", pass: "0027bmc26", score: 9 },
+        "JSS3/028": { name: "Okechuchwu Paul", pass: "0028bmc26", score: 9 },
+        "JSS3/029": { name: "Arikewuyo Moridiyah", pass: "0029bmc26", score: 9 },
+        "JSS3/030": { name: "Akinwolemiwa Joyce", pass: "0030bmc26", score: 9 },
+        "JSS3/031": { name: "Sidiq Munirat", pass: "0031bmc26", score: 10 },
+        "JSS3/032": { name: "Yusuf Hanif T.", pass: "0032bmc26", score: 10 },
+        "JSS3/033": { name: "Shittu Abdulmalik", pass: "0033bmc26", score: 10 }
+    };
+
+    let isAdminLoggedIn = false;
+
+    function getGradeData(mark) {
+        if (mark >= 18) return { grade: "A", remark: "Excellent Performance", class: "grade-a" };
+        if (mark >= 16) return { grade: "B", remark: "Very Good Performance", class: "grade-b" };
+        if (mark >= 14) return { grade: "C", remark: "Good Performance", class: "grade-c" };
+        if (mark >= 10) return { grade: "D", remark: "Pass", class: "grade-d" };
+        return { grade: "F", remark: "Fail - Needs Improvement", class: "grade-f" };
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId + 'Page').classList.add('active');
+
+        if (pageId === 'studentLogin') {
+            document.getElementById('navBtn').textContent = 'Admin Login';
+            document.getElementById('navBtn').onclick = () => showPage('adminLogin');
+        } else if (pageId === 'adminDashboard') {
+            document.getElementById('navBtn').textContent = 'Student Portal';
+            document.getElementById('navBtn').onclick = () => showPage('studentLogin');
+        }
+    }
+
+    function toggleNav() {
+        if (isAdminLoggedIn) {
+            showPage('studentLogin');
+        } else {
+            showPage('adminLogin');
+        }
+    }
+
+    function studentLogin() {
+        const enteredId = document.getElementById('studentId').value.trim().toUpperCase();
+        const enteredPass = document.getElementById('studentPass').value.trim();
+        const student = allResults[enteredId];
+
+        if (student && student.pass === enteredPass) {
+            const gradeInfo = getGradeData(student.score);
+            document.getElementById('rName').textContent = student.name;
+            document.getElementById('rId').textContent = enteredId;
+            document.getElementById('rScore').textContent = student.score + "/20";
+            document.getElementById('rGrade').textContent = "Grade " + gradeInfo.grade;
+            document.getElementById('rGrade').className = "grade-big " + gradeInfo.class;
+            document.getElementById('rRemark').textContent = gradeInfo.remark;
+            showPage('studentResult');
+            document.getElementById('studentError').style.display = 'none';
+        } else {
+            document.getElementById('studentError').style.display = 'block';
+        }
+    }
+
+    function studentLogout() {
+        document.getElementById('studentId').value = '';
+        document.getElementById('studentPass').value = '';
+        showPage('studentLogin');
+    }
+
+    function adminLogin() {
+        const user = document.getElementById('adminUser').value.trim();
+        const pass = document.getElementById('adminPass').value.trim();
+
+        if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+            isAdminLoggedIn = true;
+            loadAdminDashboard();
+            showPage('adminDashboard');
+            document.getElementById('adminError').style.display = 'none';
+        } else {
+            document.getElementById('adminError').style.display = 'block';
+        }
+    }
+
+    function adminLogout() {
+        isAdminLoggedIn = false;
+        document.getElementById('adminUser').value = '';
+        document.getElementById('adminPass').value = '';
+        document.getElementById('searchInput').value = '';
+        showPage('studentLogin');
+    }
+
+    function loadAdminDashboard() {
+        const tbody = document.getElementById('resultsBody');
+        tbody.innerHTML = '';
+        let count = 1;
+        let gradeCount = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+        let totalScore = 0;
+
+        for (const id in allResults) {
+            const student = allResults[id];
+            const gradeInfo = getGradeData(student.score);
+            gradeCount[gradeInfo.grade]++;
+            totalScore += student.score;
+
+            const row = `<tr>
+                <td>${count}</td>
+                <td>${id}</td>
+                <td>${student.name}</td>
+                <td>${student.score}</td>
+                <td class="${gradeInfo.class}">${gradeInfo.grade}</td>
+                <td>${gradeInfo.remark}</td>
+                <td>${student.pass}</td>
+            </tr>`;
+            tbody.innerHTML += row;
+            count++;
+        }
+
+        const avgScore = (totalScore / (count - 1)).toFixed(1);
+        document.getElementById('statsBox').innerHTML = `
+            <div class="stat-box">
+                <div class="stat-num">${count - 1}</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">${avgScore}</div>
+                <div class="stat-label">Class Average</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">${gradeCount.A + gradeCount.B}</div>
+                <div class="stat-label">A & B Grades</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">${gradeCount.F}</div>
+                <div class="stat-label">Failed</div>
+            </div>
+        `;
+    }
+
+    function filterTable() {
+        const input = document.getElementById('searchInput').value.toUpperCase();
+        const rows = document.getElementById('resultsBody').getElementsByTagName('tr');
+
+        for (let i = 0; i < rows.length; i++) {
+            const idCell = rows[i].getElementsByTagName('td')[1];
+            const nameCell = rows[i].getElementsByTagName('td')[2];
+            if (idCell && nameCell) {
+                const idText = idCell.textContent || idCell.innerText;
+                const nameText = nameCell.textContent || nameCell.innerText;
+                if (idText.toUpperCase().indexOf(input) > -1 || nameText.toUpperCase().indexOf(input) > -1) {
+                    rows[i].style.display = '';
+                } else {
+                    rows[i].style.display = 'none';
+                }
+            }
+        }
+    }
+
+    function downloadExcel() {
+        let csv = 'S/N,Student ID,Name,Score/20,Grade,Remark,Password\n';
+        let count = 1;
+        for (const id in allResults) {
+            const student = allResults[id];
+            const gradeInfo = getGradeData(student.score);
+            csv += `${count},"${id}","${student.name}",${student.score},${gradeInfo.grade},"${gradeInfo.remark}","${student.pass}"\n`;
+            count++;
+        }
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'BMC_JSS3_Mathematics_Results_2025_2026.csv';
+        a.click();
+        window.URL.revokeObjectURL(url);
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (tab === 'view') {
+            document.getElementById('viewTab').style.display = 'block';
+            document.getElementById('addTab').style.display = 'none';
+        } else {
+            document.getElementById('viewTab').style.display = 'none';
+            document.getElementById('addTab').style.display = 'block';
+        }
+    }
+
+    function addStudent() {
+        const newId = document.getElementById('newId').value.trim().toUpperCase();
+        const newName = document.getElementById('newName').value.trim();
+        const newScore = parseInt(document.getElementById('newScore').value);
+
+        if (!newId ||!newName || isNaN(newScore) || newScore < 0 || newScore > 20) {
+            document.getElementById('addError').style.display = 'block';
+            document.getElementById('addSuccess').style.display = 'none';
+            return;
+        }
+
+        if (allResults[newId]) {
+            document.getElementById('addError').textContent = 'Student ID already exists!';
+            document.getElementById('addError').style.display = 'block';
+            document.getElementById('addSuccess').style.display = 'none';
+            return;
+        }
+
+        const idNum = newId.split('/')[1];
+        const newPass = idNum.padStart(4, '0') + 'bmc26';
+
+        allResults[newId] = { name: newName, pass: newPass, score: newScore };
+
+        document.getElementById('newId').value = '';
+        document.getElementById('newName').value = '';
+        document.getElementById('newScore').value = '';
+        document.getElementById('addSuccess').style.display = 'block';
+        document.getElementById('addError').style.display = 'none';
+
+        loadAdminDashboard();
+
+        setTimeout(() => {
+            document.getElementById('addSuccess').style.display = 'none';
+        }, 3000);
+    }
+
+    document.getElementById('studentPass').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') studentLogin();
+    });
+    document.getElementById('adminPass').addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') adminLogin();
+    });
+</script>
+</body>
+</html>
